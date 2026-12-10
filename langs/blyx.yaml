@@ -1,0 +1,52 @@
+id: "blyx"
+name: "Blyx"
+
+info:
+  year: 2026
+  desc: "Open-source programming language with a numerical bytecode interpreter and self-hosted x86-64 native compiler"
+  ext:
+    - blyx
+  web:
+    home: "https://www.blyx-lang.space/"
+    source: "https://github.com/Rahulchaube1/blyxxxx"
+  category: general
+  mode:
+    - compiled
+    - interpreted
+  platform: []
+  syntax:
+    - c
+  typing:
+    - static
+  paradigm:
+    - functional
+    - imperative
+  usage: []
+
+install:
+  manual: |
+    install -d "${pkg}/opt/blyx"
+    install -d "${pkg}/usr/local/bin"
+
+    curl -fsSL "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.6.0/blyx-v0.6.0-x86_64-unknown-linux-gnu.tar.gz" -o blyx.tar.gz
+    echo "a1606851fff3fc83eac3d6c5d1bf696151b92c20a257795b137d97aa11236296  blyx.tar.gz" | sha256sum -c -
+    tar -xzf blyx.tar.gz -C "${pkg}/opt/blyx"
+    ln -s /opt/blyx/blyx "${pkg}/usr/local/bin/blyx"
+    ln -s /opt/blyx/blyxc "${pkg}/usr/local/bin/blyxc"
+
+main: "main.blyx"
+template: |
+  fn main() {
+      println!("Hello, world!");
+  }
+
+run: |
+  blyx run main.blyx
+
+format:
+  run: |
+    blyx fmt main.blyx
+  input: |
+    fn main(){
+    println!("Hello, world!");
+    }
